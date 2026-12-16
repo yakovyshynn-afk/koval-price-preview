@@ -94,11 +94,12 @@ html.js .reveal.in-view{opacity:1;transform:none;}
 .pb-head p{color:var(--ink-soft);font-size:15.5px;}
 .pb-head p+p{margin-top:8px;}
 .cats{min-width:0;max-width:100%;display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px 28px;scrollbar-width:thin;}
-@media(min-width:768px){.cats{flex-wrap:wrap;overflow-x:visible;}}
+
 .cat{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--marble-line);font-weight:700;font-size:14px;background:#fff;transition:background .2s,color .2s,border-color .2s;}
 .cat[aria-selected="true"],.cat[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
 .cat:not([aria-disabled="true"]):not([aria-selected="true"]):not([aria-current="true"]):hover{border-color:var(--ink);}
 .cat[aria-disabled="true"]{color:var(--clay);cursor:not-allowed;background:var(--paper-dim);}
+@media(min-width:768px){.cats{gap:6px;}.cats .cat{flex:1 0 auto;justify-content:center;padding:10px 10px;font-size:13.5px;}}
 
 .price-note{font-size:14px;color:var(--ink-soft);}
 .pb-foot{margin-top:40px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;background:var(--marble);border:1px solid var(--marble-line);border-radius:var(--r-card);padding:24px 28px;}
@@ -480,8 +481,8 @@ const curCat = () => PRICE_DATA.categories.find(c => c.id === CAT);
 function renderCats(asTabs){
   const items = PRICE_DATA.categories.map(c => {
     const sel = c.id === CAT;
-    return asTabs ? `<button class="cat" role="tab" data-cat="${c.id}" aria-selected="${sel}" tabindex="${sel?0:-1}" id="tab-${c.id}" aria-controls="panel-${c.id}">${esc(c.title)}</button>`
-                  : `<button class="cat" data-cat="${c.id}" ${sel?'aria-current="true"':''}>${esc(c.title)}</button>`;
+    return asTabs ? `<button class="cat" role="tab" data-cat="${c.id}" aria-selected="${sel}" tabindex="${sel?0:-1}" id="tab-${c.id}" aria-controls="panel-${c.id}" aria-label="${esc(c.title)}">${esc(c.title.replace(' стоматологія','').replace(' та профілактика',''))}</button>`
+                  : `<button class="cat" data-cat="${c.id}" ${sel?'aria-current="true"':''} aria-label="${esc(c.title)}">${esc(c.title.replace(' стоматологія','').replace(' та профілактика',''))}</button>`;
   }).join('');
   return `<div class="cats" ${asTabs?'role="tablist"':'role="group"'} aria-label="Розділи прайсу">${items}</div>`;
 }
